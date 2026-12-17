@@ -19,8 +19,7 @@ export default function ContactSection({ asPage = false }: { asPage?: boolean })
             Let&apos;s grow your brand.
           </H>
           <p className="mt-5 text-white/80 leading-relaxed max-w-md">
-            Open to digital marketing roles, freelance projects and collaborations. The fastest way to reach me is
-            WhatsApp — or send a message and I&apos;ll reply by email.
+            Open to digital marketing roles and opportunities — reach out anytime by WhatsApp, email or the form.
           </p>
 
           <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-accent mt-8">

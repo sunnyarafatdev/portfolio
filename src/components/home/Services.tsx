@@ -10,7 +10,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="What I do"
           title={<span id="services-title">Five skills, one growth partner</span>}
-          intro="Digital marketing leads everything I do. Design, video, web and SEO make the campaigns work harder — without handing off between five different people."
+          intro="Digital marketing is my core skill. Graphics design, video editing, web development and SEO support it."
         />
 
         <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -33,6 +33,7 @@ export default function Services() {
                 </div>
                 <h3 className={`mt-4 font-display font-semibold ${s.lead ? "text-2xl" : "text-xl"}`}>{s.title}</h3>
                 <p className={`mt-2 leading-relaxed ${s.lead ? "text-white/80" : "text-muted"}`}>{s.summary}</p>
+                {s.points.length > 0 && (
                 <ul
                   className={`mt-5 grid gap-2 text-sm leading-relaxed ${
                     s.lead ? "sm:grid-cols-2 sm:gap-x-8 text-white/85" : "hidden sm:grid text-ink/80"
@@ -45,6 +46,7 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                )}
                 {s.lead && (
                   <Link
                     href="/portfolio#marketing"

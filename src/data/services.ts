@@ -26,7 +26,7 @@ export const services: Service[] = [
   {
     id: "design",
     title: "Graphics Design",
-    summary: "Ad creatives and social content made for performance, not just looks.",
+    summary: "Ad creatives and content pieces for campaigns.",
     points: [
       "500+ ad creatives and content pieces delivered",
       "Creative testing to find what converts",
@@ -35,13 +35,13 @@ export const services: Service[] = [
   {
     id: "video",
     title: "Video Editing",
-    summary: "Short-form video for ads and social media.",
-    points: ["Video ad creatives for paid campaigns", "Edits for Reels, TikTok and YouTube"],
+    summary: "Video editing as part of the creative work behind a campaign.",
+    points: [],
   },
   {
     id: "web",
     title: "Web Development",
-    summary: "Fast sites and stores built around conversion — the page the ad lands on.",
+    summary: "Websites and stores — the pages campaigns land on.",
     points: [
       "React/Next.js and Tailwind builds, plus static sites",
       "Shopify theme customization and WordPress/WooCommerce stores",
@@ -51,7 +51,7 @@ export const services: Service[] = [
   {
     id: "seo",
     title: "SEO",
-    summary: "On-page, technical and off-page SEO that compounds over time.",
+    summary: "On-page, technical and off-page SEO.",
     points: [
       "Keyword-mapped content, meta tags, JSON-LD",
       "Core Web Vitals, crawlability, sitemaps, canonicals",

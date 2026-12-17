@@ -142,7 +142,7 @@ export const projects: Project[] = [
     title: "calculatorboss.com",
     client: "Own project",
     category: "seo",
-    summary: "200+ free calculators, built and ranked from zero with full technical and on-page SEO.",
+    summary: "190+ free calculators, built and ranked from zero with full technical and on-page SEO.",
     tags: ["Technical SEO", "On-page SEO", "Web build"],
     period: "2026",
     url: "https://calculatorboss.com",
@@ -151,12 +151,12 @@ export const projects: Project[] = [
     caseStudy: {
       problem: "Build a free-calculator website and grow it from zero search visibility.",
       approach: [
-        "Built 200+ free calculators",
+        "Built 190+ free calculators",
         "Applied full technical SEO",
         "Applied full on-page SEO",
       ],
       results: [
-        { value: "200+", label: "Calculators built" },
+        { value: "190+", label: "Calculators built" },
         { label: "Ranked from zero" },
       ],
     },

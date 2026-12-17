@@ -35,8 +35,10 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 text-lg text-white/80 max-w-xl leading-relaxed">
-            Digital marketer first — and the designer, video editor, web developer and SEO behind the campaign. I
-            handle the ad, the creative and the page it lands on, with tracking that proves what works.
+            Digital Marketing Specialist &amp; Paid Media Buyer at Cloud Bridge ISC, running campaigns across Meta,
+            Google, TikTok, LinkedIn, X, and Pinterest — with the conversion tracking to prove what&apos;s working. I
+            also build and understand the websites behind the campaigns, with graphics design, video editing and SEO
+            alongside.
           </p>
 
           <ul aria-label="Skills" className="mt-7 flex flex-wrap gap-2">

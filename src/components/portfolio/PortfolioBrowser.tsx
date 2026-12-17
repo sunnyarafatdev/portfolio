@@ -11,8 +11,8 @@ type Filter = "all" | Category;
 
 const intros: Record<Category, string> = {
   marketing: "Paid media campaigns, lead generation and conversion tracking.",
-  design: "Ad creatives and social media designs. Click any image to view it full size.",
-  video: "Video ads and short-form edits. Videos load only when you press play.",
+  design: "Design work. Click any image to view it full size.",
+  video: "Video work. Videos load only when you press play.",
   web: "Websites and online stores — screenshots and live links.",
   seo: "Search projects built to rank.",
 };
