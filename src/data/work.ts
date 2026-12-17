@@ -96,6 +96,7 @@ export const projects: Project[] = [
     tags: ["Paid Media", "Meta", "Google Ads"],
     period: "2026",
     url: "https://cloudbridge.info",
+    image: "/work/cloudbridge.jpg",
   },
   {
     slug: "woocommerce-purchase-tracking-fix",
@@ -145,6 +146,7 @@ export const projects: Project[] = [
     tags: ["Technical SEO", "On-page SEO", "Web build"],
     period: "2026",
     url: "https://calculatorboss.com",
+    image: "/work/calculatorboss.jpg",
     featured: true,
     caseStudy: {
       problem: "Build a free-calculator website and grow it from zero search visibility.",

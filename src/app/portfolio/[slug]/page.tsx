@@ -8,7 +8,6 @@ import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return caseStudies.map((p) => ({ slug: p.slug }));
