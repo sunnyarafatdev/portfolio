@@ -1,83 +1,81 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Logo from "./Logo";
+
+const links = [
+  { href: "/#services", label: "Services", match: "" },
+  { href: "/portfolio", label: "Portfolio", match: "/portfolio" },
+  { href: "/about", label: "About", match: "/about" },
+  { href: "/contact", label: "Contact", match: "/contact" },
+];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
-  const links = [
-    { href: "#services", label: "Skills" },
-    { href: "#experience", label: "Experience" },
-    { href: "#work", label: "Work" },
-    { href: "#about", label: "About" },
-    { href: "#contact", label: "Contact" },
-  ];
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-paper/90 backdrop-blur-md border-b border-black/5">
-      <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2.5 group">
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-blue-800 text-white font-display font-bold text-sm shadow-sm shadow-blue-900/20 group-hover:scale-105 transition-transform">
-            AS
-          </span>
-          <span className="font-display font-bold text-lg tracking-tight">
-            Arafat<span className="accent-text">Sunny</span>
-          </span>
-        </a>
+    <header className="fixed top-0 inset-x-0 z-50 bg-ink/90 backdrop-blur-md border-b border-white/10">
+      <nav aria-label="Main" className="max-w-site mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <Logo />
 
-        <ul className="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="hover:text-ink transition-colors">
-                {l.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden md:flex items-center gap-8 text-sm font-medium">
+          {links.map((l) => {
+            const active = l.match && pathname.startsWith(l.match);
+            return (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`transition-colors ${active ? "text-accent" : "text-white/80 hover:text-white"}`}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center bg-blue-700 hover:bg-blue-800 transition-colors text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm"
-        >
-          Get in Touch
-        </a>
+        <Link href="/contact" className="hidden md:inline-flex btn-accent !py-2.5 !px-5">
+          Hire me
+        </Link>
 
         <button
-          aria-label="Toggle menu"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
-          className="md:hidden p-2 -mr-2"
+          className="md:hidden p-2 -mr-2 text-white"
         >
-          {open ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            {open ? (
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
         </button>
       </nav>
 
       {open && (
-        <div className="md:hidden border-t border-black/5 bg-paper">
-          <ul className="flex flex-col px-5 py-4 gap-1 text-sm font-medium text-ink/80">
+        <div id="mobile-menu" className="md:hidden border-t border-white/10 bg-ink">
+          <ul className="flex flex-col px-5 py-4 gap-1 text-base font-medium text-white">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block py-2.5">
+                <Link href={l.href} onClick={() => setOpen(false)} className="block py-3">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
-            <li className="pt-2">
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-block"
-              >
-                Get in Touch
-              </a>
+            <li className="pt-3 pb-2">
+              <Link href="/contact" onClick={() => setOpen(false)} className="btn-accent w-full">
+                Hire me
+              </Link>
             </li>
           </ul>
         </div>

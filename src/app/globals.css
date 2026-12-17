@@ -2,54 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * THEME TOKENS — edit these to change the whole site's palette.
+ * Values are space-separated RGB so Tailwind opacity modifiers work.
+ */
+:root {
+  --c-ink: 11 16 32; /* #0B1020 deep navy */
+  --c-ink-2: 20 27 51; /* #141B33 */
+  --c-paper: 246 246 241; /* #F6F6F1 off-white */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-muted: 75 82 102; /* #4B5266 */
+  --c-line: 222 222 214; /* #DEDED6 */
+  --c-brand: 91 91 255; /* #5B5BFF indigo */
+  --c-brand-strong: 59 59 214; /* #3B3BD6 */
+  --c-brand-soft: 236 236 255; /* #ECECFF */
+  --c-accent: 198 242 78; /* #C6F24E lime */
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: #F8FAFC;
-  color: #0F172A;
+  background: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
 }
 
 ::selection {
-  background: #1D4ED8;
+  background: rgb(var(--c-brand));
   color: #fff;
 }
 
-.accent-text {
-  color: #1D4ED8;
+:focus-visible {
+  outline: 2px solid rgb(var(--c-brand));
+  outline-offset: 3px;
 }
 
-.dot-grid {
-  background-image: radial-gradient(#0F172A 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0.04;
+@layer components {
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-brand-strong;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-200;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-ink hover:bg-white;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-brand;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/25 text-white hover:border-white hover:bg-white/5;
+  }
+  .btn-ghost-dark {
+    @apply btn border border-ink/20 text-ink hover:border-ink;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
 }
 
-.orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(100px);
-  opacity: 0.12;
-  pointer-events: none;
-  background: #1D4ED8;
+/* Decorative background for dark sections */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 70%);
 }
 
-.skill-bar {
-  height: 6px;
-  border-radius: 9999px;
-  background: #E2E8F0;
-  overflow: hidden;
+.hero-glow {
+  background:
+    radial-gradient(40rem 28rem at 80% 10%, rgb(var(--c-brand) / 0.35), transparent 60%),
+    radial-gradient(30rem 20rem at 0% 100%, rgb(var(--c-brand) / 0.18), transparent 60%);
 }
-.skill-bar-fill {
-  height: 100%;
-  border-radius: 9999px;
-  background: #1D4ED8;
-}
-.skill-bar-fill.primary {
-  background: #0F172A;
+
+dialog::backdrop {
+  background: rgb(var(--c-ink) / 0.92);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

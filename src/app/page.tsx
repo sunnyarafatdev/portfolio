@@ -1,27 +1,19 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Experience from "@/components/Experience";
-import Work from "@/components/Work";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import StatusWidget from "@/components/StatusWidget";
+import Hero from "@/components/home/Hero";
+import Services from "@/components/home/Services";
+import FeaturedWork from "@/components/home/FeaturedWork";
+import AboutSnapshot from "@/components/home/AboutSnapshot";
+import Testimonials from "@/components/Testimonials";
+import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
     <>
-      <Nav />
-      <main>
-        <Hero />
-        <Services />
-        <Experience />
-        <Work />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-      <StatusWidget />
+      <Hero />
+      <Services />
+      <FeaturedWork />
+      <Testimonials />
+      <AboutSnapshot />
+      <ContactSection />
     </>
   );
 }

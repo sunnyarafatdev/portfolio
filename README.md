@@ -75,8 +75,21 @@ git push -u origin main
 
 When Git asks for a password over HTTPS, paste your personal access token there (in your terminal, not in any chat) — or set up the GitHub CLI (`gh auth login`) / SSH keys instead, which is safer long-term.
 
-## Still to do
-- Swap placeholder photo (`/public/`) for your real headshot
-- Swap placeholder project images for real screenshots (or wire up the screenshot-API pipeline discussed for the admin dashboard phase)
-- Fill in your real Resend API key as a Cloudflare secret
-- Add real social links (LinkedIn, GitHub) in `src/components/Footer.tsx` and `Hero.tsx`
+## Adding your own content
+
+All site content lives in typed data files — edit, commit, push, and it deploys.
+
+| What | File | Notes |
+|---|---|---|
+| Projects / case studies | `src/data/work.ts` → `projects` | Add `caseStudy` to get a `/portfolio/<slug>` page. Add `image: "/work/<file>.jpg"` for a real screenshot. |
+| Graphics design gallery | `src/data/work.ts` → `designs` | Put images in `public/designs/`. Section stays hidden while empty. |
+| Videos | `src/data/work.ts` → `videos` | YouTube or Google Drive IDs. Section stays hidden while empty. |
+| Testimonials | `src/data/testimonials.ts` | Section stays hidden while empty. |
+| Experience, education, certifications, tools | `src/data/profile.ts` | |
+| Services | `src/data/services.ts` | |
+| CV download | `public/cv/arafat-sunny-cv.pdf` | The "Download CV" button appears automatically once this file exists. |
+| Google Tag Manager | `.env.production` → `NEXT_PUBLIC_GTM_ID` | e.g. `GTM-XXXXXXX`; empty = off. |
+| Colours | `src/app/globals.css` (`:root` tokens) | Navy / indigo / lime / off-white. |
+
+Note: `cf:build` passes `--dangerouslyUseUnsupportedNextVersion` because the OpenNext adapter
+now refuses Next.js 15 by date. Upgrading Next.js removes the need for this flag.
