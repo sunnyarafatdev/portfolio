@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       const until = count >= MAX_FAILS ? Date.now() + LOCK_MINUTES * 60_000 : 0;
       await setSetting(env.DB, lockKey, JSON.stringify({ count: until ? 0 : count, until })).catch(() => undefined);
     }
-    return json({ error: wantEmail ? "Wrong email or password." : "Wrong password." }, 401);
+    return json({ error: wantEmail ? "Wrong email or password." : "Wrong password.", diag: { got: password.length, want: env.ADMIN_PASSWORD.length, ct: req.headers.get("content-type") } }, 401);
   }
 
   if (env.DB) await setSetting(env.DB, lockKey, null).catch(() => undefined);
