@@ -4,11 +4,12 @@ import { deleteEntry, getEntry, updateEntry } from "@/lib/db";
 import { validate } from "@/lib/entries";
 import { deleteMedia, mediaPaths } from "@/lib/media";
 import { slugTaken } from "../../slug";
+import { readJson } from "@/lib/body";
 
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function PUT(req: Request, { params }: Ctx) {
-  const body = (await req.json().catch(() => null)) as { data?: unknown } | null;
+  const body = await readJson<{ data?: unknown }>(req);
   const denied = await guard(req);
   if (denied) return denied;
   const { DB, MEDIA } = await getEnv();

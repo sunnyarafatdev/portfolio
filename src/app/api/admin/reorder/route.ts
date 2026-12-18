@@ -2,9 +2,10 @@ import { getEnv } from "@/lib/cf";
 import { guard, json } from "@/lib/auth";
 import { reorder } from "@/lib/db";
 import { kinds, type Kind } from "@/lib/entries";
+import { readJson } from "@/lib/body";
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { kind?: unknown; ids?: unknown } | null;
+  const body = await readJson<{ kind?: unknown; ids?: unknown }>(req);
   const denied = await guard(req);
   if (denied) return denied;
   const { DB } = await getEnv();

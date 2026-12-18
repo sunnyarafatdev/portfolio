@@ -3,10 +3,11 @@ import { guard, json } from "@/lib/auth";
 import { getSetting, setSetting } from "@/lib/db";
 import { isMediaPath } from "@/lib/entries";
 import { deleteMedia } from "@/lib/media";
+import { readJson } from "@/lib/body";
 
 // Sets (or removes, with url: null) the CV PDF shown by the "Download CV" button.
 export async function PUT(req: Request) {
-  const body = (await req.json().catch(() => null)) as { url?: unknown } | null;
+  const body = await readJson<{ url?: unknown }>(req);
   const denied = await guard(req);
   if (denied) return denied;
   const { DB, MEDIA } = await getEnv();

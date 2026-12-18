@@ -3,6 +3,7 @@ import { guard, json } from "@/lib/auth";
 import { createEntry, getSetting, listEntries } from "@/lib/db";
 import { kinds, validate, type Kind } from "@/lib/entries";
 import { slugTaken } from "../slug";
+import { readJson } from "@/lib/body";
 
 export async function GET(req: Request) {
   const denied = await guard(req);
@@ -14,7 +15,7 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { kind?: unknown; data?: unknown } | null;
+  const body = await readJson<{ kind?: unknown; data?: unknown }>(req);
   const denied = await guard(req);
   if (denied) return denied;
   const { DB } = await getEnv();

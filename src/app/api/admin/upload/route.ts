@@ -1,10 +1,11 @@
 import { getEnv } from "@/lib/cf";
 import { guard, json } from "@/lib/auth";
 import { MAX_UPLOAD, sniff } from "@/lib/media";
+import { readFormData } from "@/lib/body";
 
 // Stores one file in R2 and returns its public path (/media/uploads/<random>.<ext>).
 export async function POST(req: Request) {
-  const form = await req.formData().catch(() => null);
+  const form = await readFormData(req);
   const denied = await guard(req);
   if (denied) return denied;
   const { MEDIA } = await getEnv();
