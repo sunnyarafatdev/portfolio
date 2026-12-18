@@ -13,8 +13,7 @@ binding = "DB"
 database_name = "arafatsunny-portfolio"
 database_id = "7fe570ff-5b14-46f1-9ff6-ca5f6783fb20"
 
-# File uploads for the admin panel. Enable R2 in the Cloudflare dashboard, create a bucket
-# named "arafatsunny-portfolio-media", then uncomment these three lines:
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "arafatsunny-portfolio-media"
+# File uploads for the admin panel (images, CV PDF), served at /media/uploads/*
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "arafatsunny-portfolio-media"

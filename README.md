@@ -86,9 +86,7 @@ Saved items go live immediately. Items in `src/data/*.ts` still show too (they a
 2. Password — Cloudflare dashboard → Workers & Pages → `arafatsunny-portfolio` → Settings →
    Variables and Secrets → Add → type **Secret**, name `ADMIN_PASSWORD`, value = a long password only you know.
    (Changing it later signs everyone out.)
-3. File uploads — Cloudflare dashboard → R2 → enable R2 (free tier; needs a payment method on file) →
-   Create bucket `arafatsunny-portfolio-media`. Then uncomment the `[[r2_buckets]]` lines in `wrangler.toml` and push.
-   Until then, uploads are off but text items and YouTube videos work.
+3. File uploads — already done: R2 bucket `arafatsunny-portfolio-media` is bound as `MEDIA` in `wrangler.toml`.
 
 **Security:** password-only login with a signed, HttpOnly, SameSite=Strict cookie (7 days), same-origin check on
 every change, and a 15-minute lock after 8 wrong passwords from one IP. Uploads are checked by file content
