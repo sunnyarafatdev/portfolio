@@ -85,7 +85,7 @@ Saved items go live immediately. Items in `src/data/*.ts` still show too (they a
    Tables are created automatically.
 2. Password — Cloudflare dashboard → Workers & Pages → `arafatsunny-portfolio` → Settings →
    Variables and Secrets → Add → type **Secret**, name `ADMIN_PASSWORD`, value = a long password only you know.
-   (Changing it later signs everyone out.)
+   Also add a Secret `ADMIN_EMAIL` (the login email). Login then needs both. (Changing the password signs everyone out.)
 3. File uploads — already done: R2 bucket `arafatsunny-portfolio-media` is bound as `MEDIA` in `wrangler.toml`.
 
 **Security:** password-only login with a signed, HttpOnly, SameSite=Strict cookie (7 days), same-origin check on

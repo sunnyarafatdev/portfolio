@@ -33,6 +33,8 @@ export type AppEnv = {
   MEDIA?: R2Bucket;
   /** Admin login password (Cloudflare secret). */
   ADMIN_PASSWORD?: string;
+  /** Admin login email (Cloudflare secret). When set, login needs email + password. */
+  ADMIN_EMAIL?: string;
 };
 
 /** Returns the Worker bindings, or an empty object when running outside Cloudflare (e.g. `next start`). */

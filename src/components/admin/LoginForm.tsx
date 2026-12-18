@@ -11,9 +11,11 @@ export default function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const password = (e.currentTarget.elements.namedItem("password") as HTMLInputElement).value;
+    const els = e.currentTarget.elements;
+    const password = (els.namedItem("password") as HTMLInputElement).value;
+    const email = (els.namedItem("email") as HTMLInputElement).value;
     try {
-      await api("/api/admin/login", { method: "POST", body: JSON.stringify({ password }) });
+      await api("/api/admin/login", { method: "POST", body: JSON.stringify({ email, password }) });
       window.location.reload();
     } catch (err) {
       setError((err as Error).message);
@@ -24,7 +26,18 @@ export default function LoginForm() {
   return (
     <form onSubmit={submit} className="card p-7 sm:p-9 max-w-sm mx-auto">
       <h1 className="font-display font-bold text-2xl">Sign in</h1>
-      <label htmlFor="password" className="block text-sm font-semibold mt-6 mb-1.5">
+      <label htmlFor="email" className="block text-sm font-semibold mt-6 mb-1.5">
+        Email
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autoComplete="username"
+        className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+      />
+      <label htmlFor="password" className="block text-sm font-semibold mt-4 mb-1.5">
         Password
       </label>
       <input
