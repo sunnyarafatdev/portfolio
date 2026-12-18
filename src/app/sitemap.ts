@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site";
-import { caseStudies } from "@/data/work";
+import { getProjects } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const caseStudies = (await getProjects()).filter((p) => p.caseStudy);
   const now = new Date();
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${siteConfig.url}${path}`,

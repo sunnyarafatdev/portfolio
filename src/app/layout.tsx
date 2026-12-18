@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Sora, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/lib/site";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
 import { GtmNoScript, GtmScript } from "@/components/Gtm";
 
@@ -108,9 +106,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <Providers>
-          <Nav />
-          <main id="main">{children}</main>
-          <Footer />
+          {children}
         </Providers>
         <GtmScript />
       </body>
