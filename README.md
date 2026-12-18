@@ -3,7 +3,7 @@
 Digital Marketing Specialist & Paid Media Buyer portfolio, built for job applications.
 
 ## Stack
-Next.js 16 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Resend (contact form)
+Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Resend (contact form)
 Deployed on Cloudflare Workers via the OpenNext adapter.
 
 ## Local development
@@ -91,4 +91,5 @@ All site content lives in typed data files — edit, commit, push, and it deploy
 | Google Tag Manager | `.env.production` → `NEXT_PUBLIC_GTM_ID` | e.g. `GTM-XXXXXXX`; empty = off. |
 | Colours | `src/app/globals.css` (`:root` tokens) | Navy / indigo / lime / off-white. |
 
-Checks: `npm run typecheck`, `npm run build`, `npm run cf:build`.
+Note: `cf:build` passes `--dangerouslyUseUnsupportedNextVersion` because the OpenNext adapter
+now refuses Next.js 15 by date. Upgrading Next.js removes the need for this flag.
