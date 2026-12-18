@@ -14,12 +14,12 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const body = (await req.json().catch(() => null)) as { kind?: unknown; data?: unknown } | null;
   const denied = await guard(req);
   if (denied) return denied;
   const { DB } = await getEnv();
   if (!DB) return json({ error: "Database is not set up yet." }, 503);
 
-  const body = (await req.json().catch(() => null)) as { kind?: unknown; data?: unknown } | null;
   const kind = body?.kind as Kind;
   if (!kinds.includes(kind) || !body?.data || typeof body.data !== "object") return json({ error: "Bad request." }, 400);
 

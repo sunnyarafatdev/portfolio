@@ -7,6 +7,8 @@ const MAX_FAILS = 8;
 const LOCK_MINUTES = 15;
 
 export async function POST(req: Request) {
+  // Read the body before anything else awaits (on Cloudflare a late read can come back empty).
+  const body = (await req.json().catch(() => ({}))) as { email?: unknown; password?: unknown };
   if (!sameOrigin(req)) return json({ error: "Bad origin." }, 403);
   const env = await getEnv();
   if (!env.ADMIN_PASSWORD) return json({ error: "Admin password is not set up yet." }, 503);
@@ -22,7 +24,6 @@ export async function POST(req: Request) {
     if (fails.until > Date.now()) return json({ error: `Too many attempts. Try again in ${LOCK_MINUTES} minutes.` }, 429);
   }
 
-  const body = (await req.json().catch(() => ({}))) as { email?: unknown; password?: unknown };
   const password = typeof body.password === "string" ? body.password : "";
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const wantEmail = (env.ADMIN_EMAIL ?? "").trim().toLowerCase();
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
       const until = count >= MAX_FAILS ? Date.now() + LOCK_MINUTES * 60_000 : 0;
       await setSetting(env.DB, lockKey, JSON.stringify({ count: until ? 0 : count, until })).catch(() => undefined);
     }
-    return json({ error: wantEmail ? "Wrong email or password." : "Wrong password.", diag: { got: password.length, want: env.ADMIN_PASSWORD.length, ct: req.headers.get("content-type") } }, 401);
+    return json({ error: wantEmail ? "Wrong email or password." : "Wrong password." }, 401);
   }
 
   if (env.DB) await setSetting(env.DB, lockKey, null).catch(() => undefined);

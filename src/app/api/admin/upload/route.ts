@@ -4,12 +4,12 @@ import { MAX_UPLOAD, sniff } from "@/lib/media";
 
 // Stores one file in R2 and returns its public path (/media/uploads/<random>.<ext>).
 export async function POST(req: Request) {
+  const form = await req.formData().catch(() => null);
   const denied = await guard(req);
   if (denied) return denied;
   const { MEDIA } = await getEnv();
   if (!MEDIA) return json({ error: "File storage is not set up yet." }, 503);
 
-  const form = await req.formData().catch(() => null);
   const file = form?.get("file");
   if (!file || typeof file === "string") return json({ error: "No file received." }, 400);
   if (file.size > MAX_UPLOAD) return json({ error: "File is too large (max 15 MB)." }, 413);

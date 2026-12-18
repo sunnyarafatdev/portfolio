@@ -8,6 +8,7 @@ import { slugTaken } from "../../slug";
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function PUT(req: Request, { params }: Ctx) {
+  const body = (await req.json().catch(() => null)) as { data?: unknown } | null;
   const denied = await guard(req);
   if (denied) return denied;
   const { DB, MEDIA } = await getEnv();
@@ -17,7 +18,6 @@ export async function PUT(req: Request, { params }: Ctx) {
   const existing = await getEntry(DB, id);
   if (!existing) return json({ error: "Not found." }, 404);
 
-  const body = (await req.json().catch(() => null)) as { data?: unknown } | null;
   if (!body?.data || typeof body.data !== "object") return json({ error: "Bad request." }, 400);
   const v = validate(existing.kind, body.data as Record<string, unknown>);
   if (!v.ok) return json({ error: v.error }, 400);
