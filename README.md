@@ -75,19 +75,39 @@ git push -u origin main
 
 When Git asks for a password over HTTPS, paste your personal access token there (in your terminal, not in any chat) — or set up the GitHub CLI (`gh auth login`) / SSH keys instead, which is safer long-term.
 
+## Admin panel (arafatsunny.com/admin)
+
+Add designs, videos, projects/case studies, testimonials and the CV from the browser — no code needed.
+Saved items go live immediately. Items in `src/data/*.ts` still show too (they are edited in code).
+
+**Setup (one time):**
+1. Database — already done: D1 database `arafatsunny-portfolio` is bound as `DB` in `wrangler.toml`.
+   Tables are created automatically.
+2. Password — Cloudflare dashboard → Workers & Pages → `arafatsunny-portfolio` → Settings →
+   Variables and Secrets → Add → type **Secret**, name `ADMIN_PASSWORD`, value = a long password only you know.
+   (Changing it later signs everyone out.)
+3. File uploads — Cloudflare dashboard → R2 → enable R2 (free tier; needs a payment method on file) →
+   Create bucket `arafatsunny-portfolio-media`. Then uncomment the `[[r2_buckets]]` lines in `wrangler.toml` and push.
+   Until then, uploads are off but text items and YouTube videos work.
+
+**Security:** password-only login with a signed, HttpOnly, SameSite=Strict cookie (7 days), same-origin check on
+every change, and a 15-minute lock after 8 wrong passwords from one IP. Uploads are checked by file content
+(JPG/PNG/WebP/GIF images, PDF for the CV; max 15 MB). For extra protection you can also put `/admin*` behind
+Cloudflare Access (Zero Trust → Access → Applications).
+
 ## Adding your own content
 
 All site content lives in typed data files — edit, commit, push, and it deploys.
 
 | What | File | Notes |
 |---|---|---|
-| Projects / case studies | `src/data/work.ts` → `projects` | Add `caseStudy` to get a `/portfolio/<slug>` page. Add `image: "/work/<file>.jpg"` for a real screenshot. |
-| Graphics design gallery | `src/data/work.ts` → `designs` | Put images in `public/designs/`. Section stays hidden while empty. |
-| Videos | `src/data/work.ts` → `videos` | YouTube or Google Drive IDs. Section stays hidden while empty. |
-| Testimonials | `src/data/testimonials.ts` | Section stays hidden while empty. |
+| Projects / case studies | Admin panel, or `src/data/work.ts` → `projects` | Add `caseStudy` to get a `/portfolio/<slug>` page. Add `image: "/work/<file>.jpg"` for a real screenshot. |
+| Graphics design gallery | Admin panel, or `src/data/work.ts` → `designs` | Put images in `public/designs/`. Section stays hidden while empty. |
+| Videos | Admin panel, or `src/data/work.ts` → `videos` | YouTube or Google Drive IDs. Section stays hidden while empty. |
+| Testimonials | Admin panel, or `src/data/testimonials.ts` | Section stays hidden while empty. |
 | Experience, education, certifications, tools | `src/data/profile.ts` | |
 | Services | `src/data/services.ts` | |
-| CV download | `public/cv/arafat-sunny-cv.pdf` | The "Download CV" button appears automatically once this file exists. |
+| CV download | Admin panel, or `public/cv/arafat-sunny-cv.pdf` | The "Download CV" button appears automatically once this file exists. |
 | Google Tag Manager | `.env.production` → `NEXT_PUBLIC_GTM_ID` | e.g. `GTM-XXXXXXX`; empty = off. |
 | Colours | `src/app/globals.css` (`:root` tokens) | Navy / indigo / lime / off-white. |
 

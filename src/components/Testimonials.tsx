@@ -1,9 +1,9 @@
 import Image from "next/image";
-import { testimonials } from "@/data/testimonials";
+import type { Testimonial } from "@/data/testimonials";
 import SectionHeading from "./SectionHeading";
 
-/** Renders nothing until real testimonials are added in src/data/testimonials.ts */
-export default function Testimonials() {
+/** Renders nothing until real testimonials are added (admin panel or src/data/testimonials.ts). */
+export default function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   if (testimonials.length === 0) return null;
 
   return (

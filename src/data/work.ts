@@ -201,9 +201,3 @@ export type VideoItem = {
 };
 
 export const videos: VideoItem[] = [];
-
-/* ------------------------------------------------------------------ */
-
-export const caseStudies = projects.filter((p) => p.caseStudy);
-export const featuredProjects = projects.filter((p) => p.featured);
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

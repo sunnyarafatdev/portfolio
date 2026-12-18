@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { caseStudies, getProject } from "@/data/work";
+import { getProject, getProjects } from "@/lib/content";
 import { categoryLabel } from "@/data/categories";
 import ProjectThumb from "@/components/ProjectThumb";
 import { ArrowRight, ArrowUpRight } from "@/components/Icons";
@@ -9,14 +9,13 @@ import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 type Props = { params: Promise<{ slug: string }> };
 
 
-export function generateStaticParams() {
-  return caseStudies.map((p) => ({ slug: p.slug }));
-}
+// Rendered on request so case studies added in the admin panel work too.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProject(slug);
-  if (!p) return {};
+  const p = await getProject(slug);
+  if (!p?.caseStudy) return {};
   return {
     title: `${p.title} — case study`,
     description: p.summary,
@@ -26,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getProject(slug);
   if (!project?.caseStudy) notFound();
   const cs = project.caseStudy;
 
-  const others = caseStudies.filter((p) => p.slug !== project.slug).slice(0, 2);
+  const others = (await getProjects()).filter((p) => p.caseStudy).filter((p) => p.slug !== project.slug).slice(0, 2);
 
   return (
     <article>

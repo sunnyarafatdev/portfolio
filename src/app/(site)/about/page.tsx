@@ -5,6 +5,9 @@ import { certifications, education, experience, summary, toolGroups } from "@/da
 import { services } from "@/data/services";
 import { siteConfig } from "@/lib/site";
 import Reveal from "@/components/Reveal";
+import { getCvUrl } from "@/lib/content";
+
+export const dynamic = "force-dynamic";
 import { ArrowRight, WhatsAppIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
@@ -25,7 +28,8 @@ function Block({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cvUrl = await getCvUrl();
   const groups = toolGroups.filter((g) => g.tools.length > 0);
 
   return (
@@ -39,8 +43,8 @@ export default function AboutPage() {
             <p className="mt-3 text-lg sm:text-xl text-white/85">{siteConfig.jobTitle}</p>
             <p className="mt-1 text-white/70">{siteConfig.location}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              {siteConfig.cvAvailable && (
-                <a href={siteConfig.cvPath} download className="btn-accent">
+              {cvUrl && (
+                <a href={cvUrl} download="arafat-sunny-cv.pdf" className="btn-accent">
                   Download CV (PDF)
                 </a>
               )}
@@ -48,7 +52,7 @@ export default function AboutPage() {
                 href={siteConfig.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={siteConfig.cvAvailable ? "btn-ghost-light" : "btn-accent"}
+                className={cvUrl ? "btn-ghost-light" : "btn-accent"}
               >
                 <WhatsAppIcon /> WhatsApp
               </a>

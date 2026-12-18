@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { categories, type Category } from "@/data/categories";
-import { designs, projects, videos } from "@/data/work";
+import type { DesignItem, Project, VideoItem } from "@/data/work";
 import ProjectCard from "../ProjectCard";
 import DesignGallery from "./DesignGallery";
 import VideoGrid from "./VideoGrid";
@@ -17,25 +17,27 @@ const intros: Record<Category, string> = {
   seo: "Search projects built to rank.",
 };
 
-const countFor = (c: Category) =>
-  c === "design" ? designs.length : c === "video" ? videos.length : projects.filter((p) => p.category === c).length;
+type Props = { projects: Project[]; designs: DesignItem[]; videos: VideoItem[] };
 
-// Only categories with real content are shown — empty ones stay hidden until items are added.
-const visible = categories.filter((c) => countFor(c.id) > 0);
-
-export default function PortfolioBrowser() {
+export default function PortfolioBrowser({ projects, designs, videos }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
+
+  const countFor = (c: Category) =>
+    c === "design" ? designs.length : c === "video" ? videos.length : projects.filter((p) => p.category === c).length;
+  // Only categories with real content are shown — empty ones stay hidden until items are added.
+  const visible = categories.filter((c) => countFor(c.id) > 0);
+  const visibleIds = visible.map((c) => c.id).join(",");
 
   // Support links like /portfolio#web
   useEffect(() => {
     const fromHash = () => {
       const h = window.location.hash.slice(1) as Category;
-      if (visible.some((c) => c.id === h)) setFilter(h);
+      if (visibleIds.split(",").includes(h)) setFilter(h);
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
-  }, []);
+  }, [visibleIds]);
 
   const choose = (f: Filter) => {
     setFilter(f);

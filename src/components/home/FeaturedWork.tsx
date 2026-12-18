@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { featuredProjects } from "@/data/work";
+import type { Project } from "@/data/work";
 import ProjectCard from "../ProjectCard";
 import SectionHeading from "../SectionHeading";
 import Reveal from "../Reveal";
 import { ArrowRight } from "../Icons";
 
-export default function FeaturedWork() {
+export default function FeaturedWork({ projects }: { projects: Project[] }) {
+  const featuredProjects = projects.filter((p) => p.featured).slice(0, 6);
   if (featuredProjects.length === 0) return null;
 
   return (
